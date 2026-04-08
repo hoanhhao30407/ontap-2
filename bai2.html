@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Kiểm tra chẵn lẻ</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        padding: 20px;
+      }
+
+      input {
+        padding: 8px;
+        font-size: 16px;
+        margin-right: 10px;
+      }
+
+      button {
+        padding: 8px 16px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      #result {
+        margin-top: 15px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h3>Kiểm tra số chẵn / lẻ</h3>
+
+    <input type="text" id="numberInput" placeholder="Nhập số..." />
+    <button id="checkBtn">Kiểm tra</button>
+
+    <div id="result"></div>
+
+    <script>
+      const input = document.querySelector("#numberInput");
+      const btn = document.querySelector("#checkBtn");
+      const result = document.querySelector("#result");
+
+      btn.addEventListener("click", () => {
+        const value = input.value.trim();
+
+        if (value === "") {
+          result.innerText = "Vui lòng nhập số!";
+          return;
+        }
+
+        const n = Number(value);
+
+        if (isNaN(n)) {
+          result.innerText = "Vui lòng nhập số hợp lệ!";
+          return;
+        }
+
+        result.innerText = n % 2 === 0 ? "Số chẵn" : "Số lẻ";
+      });
+    </script>
+  </body>
+</html>

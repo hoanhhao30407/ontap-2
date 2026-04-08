@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bài 3 - Nhập mảng</title>
+  </head>
+  <body>
+    <input type="text" id="arrayInput" placeholder="VD: 1,2,3,4,5" />
+    <button id="btn">Tính tổng</button>
+
+    <script>
+      const input = document.querySelector("#arrayInput");
+      const btn = document.querySelector("#btn");
+
+      btn.addEventListener("click", () => {
+        const value = input.value.trim();
+
+        if (value === "") {
+          console.log("Vui lòng nhập mảng!");
+          return;
+        }
+
+        const arr = value.split(",").map(Number);
+
+        if (arr.some(isNaN)) {
+          console.log("Dữ liệu không hợp lệ!");
+          return;
+        }
+
+        let sum1 = 0;
+        for (let i = 0; i < arr.length; i++) {
+          sum1 += arr[i];
+        }
+        console.log("Tổng (for):", sum1);
+
+        let sum2 = 0;
+        arr.forEach((num) => {
+          sum2 += num;
+        });
+        console.log("Tổng (forEach):", sum2);
+
+        const sum3 = arr.reduce((total, current) => total + current, 0);
+        console.log("Tổng (reduce):", sum3);
+      });
+    </script>
+  </body>
+</html>

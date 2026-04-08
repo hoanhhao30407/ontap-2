@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đếm Ký Tự Trong Chuỗi</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+
+      h1 {
+        color: #333;
+      }
+
+      input {
+        width: 300px;
+        padding: 10px;
+        margin-bottom: 10px;
+      }
+
+      button {
+        padding: 10px 15px;
+      }
+
+      pre {
+        background-color: #f4f4f4;
+        padding: 10px;
+        border: 1px solid #ddd;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Đếm Ký Tự Trong Chuỗi</h1>
+    <input
+      type="text"
+      id="inputString"
+      placeholder="Nhập chuỗi (ví dụ: hello world)"
+    />
+    <button id="countButton">Đếm Ký Tự</button>
+    <pre id="result"></pre>
+
+    <script>
+      function countCharacters(str) {
+        let result = {};
+        for (let char of str) {
+          char = char.toLowerCase();
+          if (char !== " ") {
+            result[char] = (result[char] || 0) + 1;
+          }
+        }
+        return result;
+      }
+
+      document
+        .getElementById("countButton")
+        .addEventListener("click", function () {
+          const inputString = document.getElementById("inputString").value;
+          const characterCount = countCharacters(inputString);
+          const output = JSON.stringify(characterCount, null, 2);
+          document.getElementById("result").textContent = output;
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List Đơn Giản</title>
+    <style>
+      .done {
+        text-decoration: line-through;
+        color: gray;
+      }
+
+      .delete {
+        color: red;
+        cursor: pointer;
+        margin-left: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <input type="text" id="taskInput" placeholder="Nhập công việc" />
+    <button id="addButton">Thêm</button>
+    <ul id="taskList"></ul>
+
+    <script>
+      const input = document.querySelector("#taskInput");
+      const button = document.querySelector("#addButton");
+      const taskList = document.querySelector("#taskList");
+
+      button.addEventListener("click", function () {
+        const taskText = input.value.trim();
+        if (taskText === "") {
+          alert("Vui lòng nhập công việc.");
+          return;
+        }
+
+        const listItem = document.createElement("li");
+        listItem.textContent = taskText;
+
+        const deleteButton = document.createElement("span");
+        deleteButton.textContent = "Xóa";
+        deleteButton.classList.add("delete");
+        deleteButton.addEventListener("click", function () {
+          taskList.removeChild(listItem);
+        });
+
+        listItem.addEventListener("click", function () {
+          listItem.classList.toggle("done");
+        });
+
+        listItem.appendChild(deleteButton);
+        taskList.appendChild(listItem);
+        input.value = "";
+      });
+    </script>
+  </body>
+</html>
